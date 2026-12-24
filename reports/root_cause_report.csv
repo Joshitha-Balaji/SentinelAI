@@ -1,0 +1,5 @@
+server,probable_root_cause,supporting_evidence,confidence_score,system_access,recommendation
+Server_01,UNKNOWN MULTIVARIATE ANOMALY,Machine learning detected unusual combined metrics.,40,READ-ONLY,Investigate the affected server and review its operational metrics.
+Server_02,CPU OVERLOAD,CPU usage reached 90.39%,90,READ-ONLY,Investigate the affected server and review its operational metrics.
+Server_03,MEMORY PRESSURE,Memory usage reached 93.07%,90,READ-ONLY,Investigate the affected server and review its operational metrics.
+Server_05,ABNORMAL THERMAL CONDITION,Temperature reached 96.49,90,READ-ONLY,Investigate the affected server and review its operational metrics.

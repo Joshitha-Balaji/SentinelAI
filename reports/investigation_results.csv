@@ -1,0 +1,5 @@
+server,investigated_records,cpu_usage,memory_usage,network_usage,disk_usage,temperature,evidence
+Server_01,1,20.55,68.8,12.16,69.01,50.83,Unusual multivariate server behaviour detected by Isolation Forest; no individual metric exceeded the investigation threshold.
+Server_02,11,90.39,49.58,21.06,74.32,63.32,CPU increased from 52.79% to 90.39% | Disk usage increased from 46.89% to 74.32%
+Server_03,14,35.82,93.07,34.29,34.12,43.55,Memory increased from 59.86% to 93.07%
+Server_05,14,53.32,35.71,47.67,62.29,96.49,Temperature increased from 57.97 to 96.49
