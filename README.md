@@ -1,5 +1,8 @@
 # 🛡️ SentinelAI
-### Agentic AI-Based Incident Intelligence and Root Cause Diagnosis System
+
+### An Agentic AI-Powered Incident Intelligence, Root Cause Analysis and Remediation Advisory Platform
+
+**Detect. Investigate. Diagnose. Recommend. Approve.**
 
 ## 1. Overview
 
