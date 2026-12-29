@@ -1,0 +1,10 @@
+[
+    {
+        "server": "Server_02",
+        "decision": "APPROVE",
+        "decision_timestamp_utc": "2026-12-28T07:18:14.282860+00:00",
+        "proposed_status": "NOT_APPLIED",
+        "execution_status": "NOT_EXECUTED",
+        "system_access": "READ-ONLY"
+    }
+]

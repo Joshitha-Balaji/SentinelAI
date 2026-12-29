@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.py[cod]
+.env
+.DS_Store
+.streamlit/secrets.toml
+dataset/live_server_metrics.csv
+reports/live_anomaly_results.csv
