@@ -1,5 +1,11 @@
 import pandas as pd
 import os
+import json
+
+from failure_class_registry import (
+    get_failure_playbook
+)
+
 
 def investigate_servers():
 
@@ -13,11 +19,13 @@ def investigate_servers():
     for server in anomalies["server"].unique():
 
         server_data = data[data["server"] == server]
-        abnormal_data = anomalies[anomalies["server"] == server]
+
+        abnormal_data = anomalies[
+            anomalies["server"] == server
+        ]
 
         latest = abnormal_data.iloc[-1]
 
-        # Calculate normal operating averages
         baseline = server_data[
             server_data["timestamp"] < latest["timestamp"]
         ].tail(70)
@@ -53,7 +61,7 @@ def investigate_servers():
 
         if latest["disk_usage"] > disk_avg * 1.5:
             evidence.append(
-                f"Disk usage increased from {disk_avg:.2f}% "
+                f"Disk increased from {disk_avg:.2f}% "
                 f"to {latest['disk_usage']:.2f}%"
             )
 
@@ -66,19 +74,46 @@ def investigate_servers():
         if not evidence:
             evidence.append(
                 "Unusual multivariate server behaviour detected "
-                "by Isolation Forest; no individual metric exceeded "
-                "the investigation threshold."
+                "by Isolation Forest. Individual metric thresholds "
+                "were not exceeded."
             )
 
+        # No unsupported failure-class assumption.
+        failure_class = "UNCLASSIFIED_SERVER_METRICS_ANOMALY"
+
+        # Retrieve generic investigation playbook.
+        playbook = get_failure_playbook(failure_class)
+
         investigations.append({
+
             "server": server,
+
+            "failure_class": failure_class,
+
             "investigated_records": len(abnormal_data),
+
             "cpu_usage": latest["cpu_usage"],
+
             "memory_usage": latest["memory_usage"],
+
             "network_usage": latest["network_usage"],
+
             "disk_usage": latest["disk_usage"],
+
             "temperature": latest["temperature"],
-            "evidence": " | ".join(evidence)
+
+            "evidence": " | ".join(evidence),
+
+            "playbook_description": playbook["description"],
+
+            "evidence_required": json.dumps(
+                playbook["evidence_required"]
+            ),
+
+            "investigation_questions": json.dumps(
+                playbook["investigation_questions"]
+            )
+
         })
 
     result = pd.DataFrame(investigations)
@@ -95,7 +130,16 @@ def investigate_servers():
     for _, row in result.iterrows():
 
         print("\nAffected Server:", row["server"])
+
+        print("Failure Class:", row["failure_class"])
+
         print("Supporting Evidence:", row["evidence"])
+
+        print("Investigation Playbook:", row["playbook_description"])
+
+        print("Required Evidence:", row["evidence_required"])
+
+        print("Investigation Questions:", row["investigation_questions"])
 
     print("\nInvestigation report saved successfully!")
 
@@ -103,4 +147,5 @@ def investigate_servers():
 
 
 if __name__ == "__main__":
+
     investigate_servers()
